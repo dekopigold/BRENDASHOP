@@ -2,7 +2,7 @@
 
 Site vitrine réalisé pour **BrendaSTYLE**, boutique de tissus wax, satin et press-on nails à Adidogomé (Lomé, Togo). TikTok : [@brendastyle02](https://www.tiktok.com/@brendastyle02).
 
-**En ligne : [alexcruss.github.io/BRENDASHOP](https://alexcruss.github.io/BRENDASHOP/)**
+**En ligne : [dekopigold.github.io/BRENDASTYLE](https://dekopigold.github.io/BRENDASTYLE/)**
 
 ## Ce que fait le site
 
