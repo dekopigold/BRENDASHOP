@@ -333,6 +333,46 @@ h2.title em{font-style:italic;font-weight:400;color:var(--hot);}
 .pstat-n{font-family:var(--serif);font-size:clamp(2rem,3.2vw,2.8rem);font-weight:500;line-height:1.05;color:var(--champagne);overflow-wrap:anywhere;}
 .pstat-t{margin-top:.6rem;font-size:.66rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.62);}
 
+/* RENDEZ-VOUS */
+.rdv{position:relative;padding:clamp(5rem,9vw,8.5rem) 0;background:var(--cream);overflow:hidden;}
+.rdv::before{content:'';position:absolute;width:560px;height:560px;left:-220px;bottom:-260px;border-radius:50%;
+  border:1px solid rgba(201,161,91,.28);pointer-events:none;}
+.rdv-grid{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2.5rem,6vw,6rem);align-items:start;}
+.rdv-intro h2.title{margin-bottom:1.3rem;}
+.rdv-lead{font-size:1rem;font-weight:300;line-height:1.8;color:var(--muted);max-width:28rem;margin-bottom:2.2rem;}
+.rdv-steps{counter-reset:rdv;display:grid;gap:1.1rem;margin-bottom:2.2rem;}
+.rdv-steps li{counter-increment:rdv;display:flex;align-items:baseline;gap:1rem;font-size:.92rem;color:var(--ink);}
+.rdv-steps li::before{content:'0' counter(rdv);font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--gold-ink);min-width:1.8rem;}
+.rdv-info{display:flex;flex-wrap:wrap;gap:.6rem;}
+.rdv-info .pill{color:var(--deep);border-color:rgba(164,126,54,.45);}
+.rdv-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  padding:clamp(1.6rem,3.4vw,2.8rem);box-shadow:0 40px 70px -46px rgba(26,10,18,.45);}
+.rdv-form{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem 1.2rem;}
+.rdv-field{display:flex;flex-direction:column;gap:.5rem;min-width:0;}
+.rdv-field.full{grid-column:1/-1;}
+.rdv-field label{font-size:.66rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--deep);}
+.rdv-field label small{font-size:inherit;letter-spacing:inherit;color:var(--muted);font-weight:400;text-transform:none;}
+.rdv-field input,.rdv-field select,.rdv-field textarea{width:100%;min-height:50px;padding:.85rem 1rem;font:inherit;font-size:1rem;color:var(--ink);
+  background:var(--cream);border:1px solid var(--line);border-radius:var(--r);appearance:none;-webkit-appearance:none;
+  transition:border-color .3s,box-shadow .3s,background .3s;}
+.rdv-field select{padding-right:2.6rem;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23A47E36' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 1rem center;background-size:12px;}
+.rdv-field textarea{min-height:120px;resize:vertical;line-height:1.6;}
+.rdv-field input::placeholder,.rdv-field textarea::placeholder{color:#9C8A92;}
+.rdv-field input:hover,.rdv-field select:hover,.rdv-field textarea:hover{border-color:rgba(164,126,54,.5);}
+.rdv-field input:focus,.rdv-field select:focus,.rdv-field textarea:focus{outline:none;background:var(--paper);border-color:var(--gold);
+  box-shadow:0 0 0 4px rgba(201,161,91,.2);}
+.rdv-form.tried :invalid{border-color:var(--hot);}
+.rdv-err{font-size:.75rem;color:var(--hot);display:none;}
+.rdv-form.tried :invalid~.rdv-err{display:block;}
+.rdv-submit{grid-column:1/-1;display:flex;flex-direction:column;gap:.9rem;margin-top:.4rem;}
+.rdv-submit .btn{width:100%;}
+.rdv-submit .btn .ico{width:1.2rem;height:1.2rem;}
+.rdv-hint{font-size:.8rem;line-height:1.6;color:var(--muted);text-align:center;}
+.has-cursor textarea,.has-cursor select{cursor:text;}
+.has-cursor select{cursor:pointer;}
+
 /* MA COMMANDE (panier WhatsApp) */
 .cart-backdrop{position:fixed;inset:0;z-index:600;background:rgba(26,10,18,.55);backdrop-filter:blur(3px);
   opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;}
@@ -443,6 +483,8 @@ footer::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;back
   .about-img::after{background:linear-gradient(180deg,transparent 60%,var(--deep)),linear-gradient(0deg,rgba(26,10,18,.4),transparent 40%);}
   .about-content{padding:3rem var(--gutter) 4.5rem;}
   .promo-grid{grid-template-columns:1fr;}
+  .rdv-grid{grid-template-columns:1fr;}
+  .rdv-lead{max-width:none;}
   .f-grid{grid-template-columns:1fr 1fr;gap:2.6rem 1.6rem;}
   .f-grid>div:first-child{grid-column:1/-1;}
   .f-desc{max-width:none;}
@@ -469,6 +511,7 @@ footer::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;back
   .about-float{padding:1rem 1.3rem;}
   .af-num{font-size:2.2rem;}
   .pstat{padding:1.5rem 1.1rem;}
+  .rdv-form{grid-template-columns:1fr;}
   .pstat-n{font-size:1.55rem;}
   .f-bottom{flex-direction:column;align-items:flex-start;}
 }
@@ -515,6 +558,7 @@ footer::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;back
           </ul>
         </li>
         <li><a href="#about">À propos</a></li>
+        <li><a href="#rendez-vous">Rendez-vous</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -842,6 +886,73 @@ footer::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;back
   </div>
 </section>
 
+<!-- ══ RENDEZ-VOUS ══════════════════════════════════════════════ -->
+<section class="rdv" id="rendez-vous" aria-labelledby="rdv-title">
+  <div class="wrap rdv-grid">
+    <div class="rdv-intro reveal">
+      <div class="eyebrow">Prendre rendez-vous</div>
+      <h2 class="title" id="rdv-title">Un moment<br><em>rien que pour vous</em></h2>
+      <p class="rdv-lead">Pose de press-on nails, choix de tissus ou retrait d’une commande à la boutique : réservez votre passage chez BrendaSTYLE, à Adidogomé.</p>
+      <ol class="rdv-steps">
+        <li>Remplissez le formulaire en une minute.</li>
+        <li>Votre demande part sur WhatsApp, déjà rédigée.</li>
+        <li>Brenda vous confirme le créneau.</li>
+      </ol>
+      <div class="rdv-info">
+        <span class="pill">Adidogomé, Lomé</span>
+        <span class="pill">Confirmation sur WhatsApp</span>
+      </div>
+    </div>
+
+    <div class="rdv-card reveal d2">
+      <form class="rdv-form" id="rdv-form" action="https://wa.me/22893150389" method="get" target="_blank" novalidate>
+        <div class="rdv-field">
+          <label for="rdv-nom">Nom et prénom</label>
+          <input id="rdv-nom" name="nom" type="text" autocomplete="name" placeholder="Ex. Afi Mensah" required>
+          <span class="rdv-err">Indiquez votre nom.</span>
+        </div>
+        <div class="rdv-field">
+          <label for="rdv-tel">Téléphone ou e-mail</label>
+          <input id="rdv-tel" name="contact" type="text" autocomplete="tel" placeholder="+228 90 00 00 00" required>
+          <span class="rdv-err">Indiquez un numéro ou un e-mail.</span>
+        </div>
+        <div class="rdv-field full">
+          <label for="rdv-service">Service souhaité</label>
+          <select id="rdv-service" name="service" required>
+            <option value="" disabled selected>Choisissez un service</option>
+            <option>Pose de press-on nails</option>
+            <option>Nail art sur mesure</option>
+            <option>Conseil et choix de tissus</option>
+            <option>Retrait d’une commande en boutique</option>
+            <option>Autre demande</option>
+          </select>
+          <span class="rdv-err">Choisissez un service.</span>
+        </div>
+        <div class="rdv-field">
+          <label for="rdv-date">Date</label>
+          <input id="rdv-date" name="date" type="date" required>
+          <span class="rdv-err">Choisissez une date à venir.</span>
+        </div>
+        <div class="rdv-field">
+          <label for="rdv-heure">Heure</label>
+          <select id="rdv-heure" name="heure" required>
+            <option value="" disabled selected>Choisissez une heure</option>
+          </select>
+          <span class="rdv-err">Choisissez une heure.</span>
+        </div>
+        <div class="rdv-field full">
+          <label for="rdv-msg">Message <small>(facultatif)</small></label>
+          <textarea id="rdv-msg" name="message" rows="4" placeholder="Modèle de nails, couleur de tissu, précisions…"></textarea>
+        </div>
+        <div class="rdv-submit">
+          <button class="btn btn-gold" type="submit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20z"/><path d="M9.2 8.6c.2-.4.5-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5-.1 1-.9 1.7-1.9 1.8-2.6.1-6.2-3.2-6.3-6 0-.7.2-1.4.4-1.9z"/></svg>Envoyer ma demande</button>
+          <p class="rdv-hint">Votre demande s’ouvre dans WhatsApp, prête à envoyer au +228 93 15 03 89.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- ══ COMMANDER ════════════════════════════════════════════════ -->
 <section class="promo" id="contact">
   <div class="wrap promo-grid">
@@ -960,7 +1071,7 @@ footer::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;back
   /* barre de navigation : fond au défilement, progression, section active, repli sur mobile */
   var nav=$('#nav'),menu=$('.nav-menu'),menuLinks=$$('.nav-menu a'),currentFilter='all',lastY=0,activeLink=null;
   var mobileMQ=window.matchMedia('(max-width:900px)');
-  var spyTargets=[{id:'about',sel:'a[href="#about"]'},{id:'contact',sel:'a[href="#contact"]'},{id:'products'}];
+  var spyTargets=[{id:'about',sel:'a[href="#about"]'},{id:'rendez-vous',sel:'a[href="#rendez-vous"]'},{id:'contact',sel:'a[href="#contact"]'},{id:'products'}];
   function linkFor(t){
     if(t.id==='products')return currentFilter==='all'?null:$('.nav-menu a[data-filter="'+currentFilter+'"]');
     return $('.nav-menu '+t.sel);
@@ -1098,6 +1209,44 @@ footer::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;back
       btn.setAttribute('aria-pressed',String(btn.getAttribute('aria-pressed')!=='true'));
     });
   });
+
+  /* prise de rendez-vous : la demande part sur WhatsApp, déjà rédigée */
+  var rdv=$('#rdv-form');
+  if(rdv){
+    var rdvDate=$('#rdv-date'),rdvHeure=$('#rdv-heure');
+    var pad=function(n){return (n<10?'0':'')+n;};
+    var now=new Date(),today=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+    rdvDate.min=today;
+    for(var h=9;h<=18;h++){[0,30].forEach(function(m){
+      if(h===18&&m===30)return;
+      var o=document.createElement('option');o.value=pad(h)+':'+pad(m);o.textContent=h+'h'+(m?m:'');rdvHeure.appendChild(o);
+    });}
+    function frDate(v){
+      var d=new Date(v+'T12:00:00');
+      try{return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}catch(e){return v;}
+    }
+    rdv.addEventListener('submit',function(e){
+      e.preventDefault();
+      rdvDate.setCustomValidity(rdvDate.value&&rdvDate.value<today?'past':'');
+      if(!rdv.checkValidity()){
+        rdv.classList.add('tried');
+        var bad=rdv.querySelector(':invalid');if(bad)bad.focus();
+        return;
+      }
+      var f=function(id){return $('#'+id).value.trim();};
+      var heure=rdvHeure.options[rdvHeure.selectedIndex].textContent;
+      var txt='Bonjour BrendaSTYLE, je souhaite prendre rendez-vous.\n'+
+        '- Nom : '+f('rdv-nom')+'\n'+
+        '- Contact : '+f('rdv-tel')+'\n'+
+        '- Service : '+f('rdv-service')+'\n'+
+        '- Date : '+frDate(rdvDate.value)+' à '+heure;
+      var msg=f('rdv-msg');if(msg)txt+='\n- Message : '+msg;
+      txt+='\nPouvez-vous me confirmer ce créneau ? Merci !';
+      window.open(wa(txt),'_blank','noopener');
+      say('Votre demande est prête dans WhatsApp');
+    });
+    rdv.addEventListener('input',function(e){if(e.target===rdvDate)rdvDate.setCustomValidity('');});
+  }
 
   render();
 })();
