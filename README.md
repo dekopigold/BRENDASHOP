@@ -17,6 +17,7 @@ Le catalogue (noms de produits) est un exemple, et les prix ne sont pas affiché
 ## Technique
 
 Site statique, un seul `index.html` (CSS et JS en ligne), responsive, hébergé sur GitHub Pages. Les images optimisées sont dans `images/web/` ; les originaux sont dans `images/`.
+- Animations : `css/animations-pme.css` et `js/animations-pme.js` (sans bibliothèque, environ 4 Ko compressés), réglés sur la balise `<script>` en bas de `index.html`. Ajoutés : bouton magnétique, halo doré et carte inclinée (produits et univers), menu déroulant « Collection » (Tissus, Press-on nails ; sur téléphone les liens restent dans la barre), boutons qui s'enfoncent à l'appui, bouton retour en haut. Les effets liés à la souris ne tournent que sur ordinateur ; rien ne bouge si le téléphone demande moins d'animations. Le reste (curseur, menu collant, apparition, défilement doux, survol) existait déjà.
 
 ## Crédits photo
 

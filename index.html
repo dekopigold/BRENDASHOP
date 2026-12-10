@@ -24,6 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Store","name":"BrendaSTYLE","description":"Boutique féminine à Lomé : tissus wax et satin, press-on nails.","url":"https://alexcruss.github.io/BRENDASHOP/","image":"https://alexcruss.github.io/BRENDASHOP/images/web/og.jpg","telephone":"+22893150389","sameAs":["https://www.tiktok.com/@brendastyle02"],"address":{"@type":"PostalAddress","streetAddress":"Adidogomé","addressLocality":"Lomé","addressCountry":"TG"}}
 </script>
+<link rel="stylesheet" href="css/animations-pme.css?v=1">
 <style>
 :root{
   --deep:#1A0A12;
@@ -483,6 +484,13 @@ footer::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;back
   .mtrack{animation:none;}
   .js .reveal{opacity:1;transform:none;}
 }
+
+/* Animations (css/animations-pme.css) : couleurs de BrendaSTYLE */
+:root{--ap-accent:var(--gold);--ap-fond:var(--deep);--ap-texte:var(--champagne);--ap-halo:rgba(201,161,91,.16);}
+.nav-menu .ap-deroule-btn{color:var(--fg-soft);}
+.ap-bureau .nav-menu .ap-deroule-menu{background:var(--paper);border-color:var(--line);}
+.ap-bureau .nav-menu .ap-deroule-menu a{color:var(--ink);letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;}
+.ap-bureau .nav-menu .ap-deroule-menu a:hover{color:var(--wine);background:var(--soft);}
 </style>
 </head>
 <body>
@@ -498,8 +506,14 @@ footer::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;back
     <a href="#top" class="logo" aria-label="BrendaSTYLE, retour en haut">Brenda<span>STYLE</span><small>Lomé</small></a>
     <nav class="menu-wrap" aria-label="Navigation principale">
       <ul class="nav-menu">
-        <li><a href="#products" data-filter="tissus">Tissus</a></li>
-        <li><a href="#products" data-filter="ongles">Press-on nails</a></li>
+        <li class="ap-deroule ap-deroule--plat">
+          <a href="#products" data-filter="all">Collection</a>
+          <button class="ap-deroule-btn" type="button" aria-expanded="false" aria-controls="menu-collection" aria-label="Rayons de la collection"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+          <ul class="ap-deroule-menu" id="menu-collection">
+            <li><a href="#products" data-filter="tissus">Tissus</a></li>
+            <li><a href="#products" data-filter="ongles">Press-on nails</a></li>
+          </ul>
+        </li>
         <li><a href="#about">À propos</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -1088,5 +1102,6 @@ footer::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;back
   render();
 })();
 </script>
+<script src="js/animations-pme.js?v=1" data-cartes=".prod-card, .cat-card" data-boutons=".btn, .nav-cta, .tab-btn" data-entete=".site-nav" data-bureau="(min-width: 901px)" data-sans="apparition collant doux curseur"></script>
 </body>
 </html>
