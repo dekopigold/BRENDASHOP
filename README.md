@@ -9,7 +9,7 @@ Site vitrine réalisé pour **BrendaSTYLE**, boutique de tissus wax, satin et pr
 - Présente la boutique, ses tissus et ses press-on nails
 - Sélection de produits filtrable (tissus, press-on nails)
 - Commande par WhatsApp : les articles choisis s'ajoutent à « Ma commande », puis un message prérempli part sur WhatsApp. Chaque article a aussi un bouton « Demander le prix »
-- Prise de rendez-vous (section « Rendez-vous ») : nom, téléphone ou e-mail, service, date, heure et message. Le site n'a pas de serveur, donc la demande part sur WhatsApp, déjà rédigée, comme les commandes. Brenda confirme le créneau en réponse. Les services et les créneaux (9h à 18h, toutes les 30 min) sont à ajuster dans `index.html` selon ses horaires réels
+- Prise de rendez-vous (section « Rendez-vous », juste sous le bandeau et les engagements) : nom, téléphone ou e-mail, service, date, heure et message. Le site n'a pas de serveur, donc la demande part sur WhatsApp, déjà rédigée, comme les commandes. Brenda confirme le créneau en réponse. Les services et les créneaux (9h à 18h, toutes les 30 min) sont à ajuster dans `index.html` selon ses horaires réels
 
 ## À compléter avec Brenda
 

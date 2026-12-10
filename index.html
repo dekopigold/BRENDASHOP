@@ -334,7 +334,7 @@ h2.title em{font-style:italic;font-weight:400;color:var(--hot);}
 .pstat-t{margin-top:.6rem;font-size:.66rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.62);}
 
 /* RENDEZ-VOUS */
-.rdv{position:relative;padding:clamp(5rem,9vw,8.5rem) 0;background:var(--cream);overflow:hidden;}
+.rdv{position:relative;padding:clamp(5rem,9vw,8.5rem) 0;background:var(--paper);border-bottom:1px solid var(--line);overflow:hidden;}
 .rdv::before{content:'';position:absolute;width:560px;height:560px;left:-220px;bottom:-260px;border-radius:50%;
   border:1px solid rgba(201,161,91,.28);pointer-events:none;}
 .rdv-grid{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2.5rem,6vw,6rem);align-items:start;}
@@ -549,6 +549,7 @@ footer::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;back
     <a href="#top" class="logo" aria-label="BrendaSTYLE, retour en haut">Brenda<span>STYLE</span><small>Lomé</small></a>
     <nav class="menu-wrap" aria-label="Navigation principale">
       <ul class="nav-menu">
+        <li><a href="#rendez-vous">Rendez-vous</a></li>
         <li class="ap-deroule ap-deroule--plat">
           <a href="#products" data-filter="all">Collection</a>
           <button class="ap-deroule-btn" type="button" aria-expanded="false" aria-controls="menu-collection" aria-label="Rayons de la collection"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
@@ -558,7 +559,6 @@ footer::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;back
           </ul>
         </li>
         <li><a href="#about">À propos</a></li>
-        <li><a href="#rendez-vous">Rendez-vous</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -630,12 +630,14 @@ footer::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;back
     <span>Adidogomé · Lomé</span><span class="gem">✦</span>
     <span>BrendaSTYLE</span><span class="gem">✦</span>
     <span>Commande sur WhatsApp</span><span class="gem">✦</span>
+    <span>Rendez-vous en toute sécurité</span><span class="gem">✦</span>
     <span>Tissus wax premium</span><span class="gem">✦</span>
     <span>Press-on nails tendance</span><span class="gem">✦</span>
     <span>Satin &amp; tissus brodés</span><span class="gem">✦</span>
     <span>Adidogomé · Lomé</span><span class="gem">✦</span>
     <span>BrendaSTYLE</span><span class="gem">✦</span>
     <span>Commande sur WhatsApp</span><span class="gem">✦</span>
+    <span>Rendez-vous en toute sécurité</span><span class="gem">✦</span>
   </div>
 </div>
 
@@ -657,6 +659,73 @@ footer::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;back
     <div class="trust-item">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.2a3.2 3.2 0 1 1-3.2-3.2"/><path d="M14 4c.3 2.3 1.9 3.8 4.2 4"/></svg>
       Nouveautés sur TikTok
+    </div>
+  </div>
+</section>
+
+<!-- ══ RENDEZ-VOUS ══════════════════════════════════════════════ -->
+<section class="rdv" id="rendez-vous" aria-labelledby="rdv-title">
+  <div class="wrap rdv-grid">
+    <div class="rdv-intro reveal">
+      <div class="eyebrow">Prendre rendez-vous</div>
+      <h2 class="title" id="rdv-title">Un moment<br><em>rien que pour vous</em></h2>
+      <p class="rdv-lead">Pose de press-on nails, choix de tissus ou retrait d’une commande à la boutique : réservez votre passage chez BrendaSTYLE, à Adidogomé.</p>
+      <ol class="rdv-steps">
+        <li>Remplissez le formulaire en une minute.</li>
+        <li>Votre demande part sur WhatsApp, déjà rédigée.</li>
+        <li>Brenda vous confirme le créneau.</li>
+      </ol>
+      <div class="rdv-info">
+        <span class="pill">Adidogomé, Lomé</span>
+        <span class="pill">Confirmation sur WhatsApp</span>
+      </div>
+    </div>
+
+    <div class="rdv-card reveal d2">
+      <form class="rdv-form" id="rdv-form" action="https://wa.me/22893150389" method="get" target="_blank" novalidate>
+        <div class="rdv-field">
+          <label for="rdv-nom">Nom et prénom</label>
+          <input id="rdv-nom" name="nom" type="text" autocomplete="name" placeholder="Ex. Afi Mensah" required>
+          <span class="rdv-err">Indiquez votre nom.</span>
+        </div>
+        <div class="rdv-field">
+          <label for="rdv-tel">Téléphone ou e-mail</label>
+          <input id="rdv-tel" name="contact" type="text" autocomplete="tel" placeholder="+228 90 00 00 00" required>
+          <span class="rdv-err">Indiquez un numéro ou un e-mail.</span>
+        </div>
+        <div class="rdv-field full">
+          <label for="rdv-service">Service souhaité</label>
+          <select id="rdv-service" name="service" required>
+            <option value="" disabled selected>Choisissez un service</option>
+            <option>Pose de press-on nails</option>
+            <option>Nail art sur mesure</option>
+            <option>Conseil et choix de tissus</option>
+            <option>Retrait d’une commande en boutique</option>
+            <option>Autre demande</option>
+          </select>
+          <span class="rdv-err">Choisissez un service.</span>
+        </div>
+        <div class="rdv-field">
+          <label for="rdv-date">Date</label>
+          <input id="rdv-date" name="date" type="date" required>
+          <span class="rdv-err">Choisissez une date à venir.</span>
+        </div>
+        <div class="rdv-field">
+          <label for="rdv-heure">Heure</label>
+          <select id="rdv-heure" name="heure" required>
+            <option value="" disabled selected>Choisissez une heure</option>
+          </select>
+          <span class="rdv-err">Choisissez une heure.</span>
+        </div>
+        <div class="rdv-field full">
+          <label for="rdv-msg">Message <small>(facultatif)</small></label>
+          <textarea id="rdv-msg" name="message" rows="4" placeholder="Modèle de nails, couleur de tissu, précisions…"></textarea>
+        </div>
+        <div class="rdv-submit">
+          <button class="btn btn-gold" type="submit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20z"/><path d="M9.2 8.6c.2-.4.5-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5-.1 1-.9 1.7-1.9 1.8-2.6.1-6.2-3.2-6.3-6 0-.7.2-1.4.4-1.9z"/></svg>Envoyer ma demande</button>
+          <p class="rdv-hint">Votre demande s’ouvre dans WhatsApp, prête à envoyer au +228 93 15 03 89.</p>
+        </div>
+      </form>
     </div>
   </div>
 </section>
@@ -882,73 +951,6 @@ footer::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;back
       <span class="pill">Qualité sélectionnée</span>
       <span class="pill">Commande sur WhatsApp</span>
       <span class="pill">Tissus &amp; press-on nails</span>
-    </div>
-  </div>
-</section>
-
-<!-- ══ RENDEZ-VOUS ══════════════════════════════════════════════ -->
-<section class="rdv" id="rendez-vous" aria-labelledby="rdv-title">
-  <div class="wrap rdv-grid">
-    <div class="rdv-intro reveal">
-      <div class="eyebrow">Prendre rendez-vous</div>
-      <h2 class="title" id="rdv-title">Un moment<br><em>rien que pour vous</em></h2>
-      <p class="rdv-lead">Pose de press-on nails, choix de tissus ou retrait d’une commande à la boutique : réservez votre passage chez BrendaSTYLE, à Adidogomé.</p>
-      <ol class="rdv-steps">
-        <li>Remplissez le formulaire en une minute.</li>
-        <li>Votre demande part sur WhatsApp, déjà rédigée.</li>
-        <li>Brenda vous confirme le créneau.</li>
-      </ol>
-      <div class="rdv-info">
-        <span class="pill">Adidogomé, Lomé</span>
-        <span class="pill">Confirmation sur WhatsApp</span>
-      </div>
-    </div>
-
-    <div class="rdv-card reveal d2">
-      <form class="rdv-form" id="rdv-form" action="https://wa.me/22893150389" method="get" target="_blank" novalidate>
-        <div class="rdv-field">
-          <label for="rdv-nom">Nom et prénom</label>
-          <input id="rdv-nom" name="nom" type="text" autocomplete="name" placeholder="Ex. Afi Mensah" required>
-          <span class="rdv-err">Indiquez votre nom.</span>
-        </div>
-        <div class="rdv-field">
-          <label for="rdv-tel">Téléphone ou e-mail</label>
-          <input id="rdv-tel" name="contact" type="text" autocomplete="tel" placeholder="+228 90 00 00 00" required>
-          <span class="rdv-err">Indiquez un numéro ou un e-mail.</span>
-        </div>
-        <div class="rdv-field full">
-          <label for="rdv-service">Service souhaité</label>
-          <select id="rdv-service" name="service" required>
-            <option value="" disabled selected>Choisissez un service</option>
-            <option>Pose de press-on nails</option>
-            <option>Nail art sur mesure</option>
-            <option>Conseil et choix de tissus</option>
-            <option>Retrait d’une commande en boutique</option>
-            <option>Autre demande</option>
-          </select>
-          <span class="rdv-err">Choisissez un service.</span>
-        </div>
-        <div class="rdv-field">
-          <label for="rdv-date">Date</label>
-          <input id="rdv-date" name="date" type="date" required>
-          <span class="rdv-err">Choisissez une date à venir.</span>
-        </div>
-        <div class="rdv-field">
-          <label for="rdv-heure">Heure</label>
-          <select id="rdv-heure" name="heure" required>
-            <option value="" disabled selected>Choisissez une heure</option>
-          </select>
-          <span class="rdv-err">Choisissez une heure.</span>
-        </div>
-        <div class="rdv-field full">
-          <label for="rdv-msg">Message <small>(facultatif)</small></label>
-          <textarea id="rdv-msg" name="message" rows="4" placeholder="Modèle de nails, couleur de tissu, précisions…"></textarea>
-        </div>
-        <div class="rdv-submit">
-          <button class="btn btn-gold" type="submit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20z"/><path d="M9.2 8.6c.2-.4.5-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5-.1 1-.9 1.7-1.9 1.8-2.6.1-6.2-3.2-6.3-6 0-.7.2-1.4.4-1.9z"/></svg>Envoyer ma demande</button>
-          <p class="rdv-hint">Votre demande s’ouvre dans WhatsApp, prête à envoyer au +228 93 15 03 89.</p>
-        </div>
-      </form>
     </div>
   </div>
 </section>
